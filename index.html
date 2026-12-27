@@ -40,6 +40,7 @@ select{font:500 22px "Saira Condensed",Impact,sans-serif;padding:6px}
 .lobby .hud{display:none}.lobby #inv{display:none}.lobby .touch{display:none}#card{border-left:6px solid var(--hot);padding-left:10px}#xp{height:8px;width:220px;background:#000a}#xp i{display:block;height:100%;background:var(--hot)}
 @media(max-aspect-ratio:1/1){#menu.home{background:linear-gradient(#241a2ef2 60%,#241a2e00 80%);justify-content:flex-start!important}#menu.home>*{max-width:100%}}
 #wrap::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 18vmin #0009}
+#chat{position:absolute;left:12px;top:44px;width:min(70vw,340px);pointer-events:none;text-shadow:0 2px 0 var(--ink)}#log div{background:#241a2eaa;padding:1px 8px;margin-top:3px}#say{pointer-events:auto;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;padding:4px 8px}.lobby #chat{display:none}
 #scope{inset:0;display:none;background:radial-gradient(circle,transparent 32vmin,#000 33vmin)}
 body.t .touch{display:block}
 #site[hidden]{display:none}
@@ -78,11 +79,11 @@ body.t .touch{display:block}
 <button class="touch" id="nade" style="bottom:280px">Grenade</button>
 <button class="touch" id="knife" style="bottom:330px">Knife</button>
 <button class="touch" id="zoom" style="bottom:380px">Aim</button>
-<div id="inv"></div><div class="hud" id="hpbar"><i id="hpfill"></i></div>
+<div id="chat"><div id="log"></div><input id="say" maxlength="80" placeholder="Message your team, then press Enter" hidden></div><div id="inv"></div><div class="hud" id="hpbar"><i id="hpfill"></i></div>
 <div id="menu" class="home"><h1 id="head">Dust Depot</h1>
 <p id="msg">Pick a mode. Three blue teammates fight beside you.</p>
 <details><summary>Settings</summary><p><label>Aim speed <input id="sens" type="range" min="0.4" max="2" step="0.1"></label></p><p><label>Volume <input id="vol" type="range" min="0" max="1" step="0.1"></label></p><p><label>Difficulty <select id="diff"><option value="0.5">Easy</option><option value="1">Normal</option><option value="1.6">Hard</option></select></label></p></details>
-<details><summary>Controls</summary><p>WASD move, mouse aim, click or F to shoot, Space jump, Shift sprint, R reload, 1 to 3 weapons, G grenade, V take out knife then F to use it, right click or Z to aim, B plane bomb, X airstrike, C squad orders, Esc pause.</p>
+<details><summary>Controls</summary><p>WASD move, mouse aim, click or F to shoot, Space jump, Shift sprint, R reload, 1 to 3 weapons, G grenade, V take out knife then F to use it, right click or Z to aim, B plane bomb, T chat, X airstrike, C squad orders, Esc pause.</p>
 <p>On a phone: drag the left side to move and the right side to aim.</p></details>
 <div id="card"></div><div id="modes"><label>Battleground for deathmatch and survival <select id="map"><option value="-1">Random</option><option value="0">Desert depot</option><option value="1">Night harbor</option><option value="2">Snow outpost</option><option value="3">Jungle ruins</option><option value="4">Red citadel</option><option value="5">Oil refinery</option><option value="6">Moon base</option><option value="7">City streets</option></select></label><br><button data-m="campaign">Campaign: 5 levels</button> <button data-m="tdm">Team deathmatch: first to 30</button> <button data-m="survival">Survival: endless waves</button> <button id="shopBtn">Loadout and shop</button> <button id="opBtn">Operator</button> <button id="supBtn">Supply store</button> <button id="share">Share game</button> <button id="toSite">Back to Gamer</button></div>
 <div id="op" hidden><p>Your operator. Tap to change.</p><div id="opts"></div><button id="opBack">Back</button></div>
@@ -303,7 +304,7 @@ function step(dt){
   list.sort((a,b)=>a.at.distanceTo(eye)-b.at.distanceTo(eye));
   const T=list.find(t=>{v.copy(t.at).sub(eye);const l=v.length();ray.set(eye,v.normalize());const h=ray.intersectObjects(solids)[0];return !h||h.distance>l}),sees=!!T;
   const goal=T?T.at:list[0]?list[0].at:cam.position,dx=goal.x-p.x,dz=goal.z-p.z,d=Math.hypot(dx,dz)||1;f.g.rotation.y=Math.atan2(dx,dz);f.t+=dt;f.cd-=dt;f.swing-=dt;
-  if(f.ally){f.tool=(f.tool??3+R()*9)-dt;if(f.tool<0&&foes.some(o=>!o.dead)){f.tool=10+R()*6;const m=plane(.2);m.position.copy(p).setY(1.8);minis.push({m,v:new THREE.Vector3(0,9,0),t:8,ally:1})}}f.knife.position.z=f.swing>0?.45:0;f.bar.scale.x=.8*Math.max(0,f.hp)/f.max;
+  if(f.ally){f.tool=(f.tool??3+R()*9)-dt;if(f.tool<0&&foes.some(o=>!o.dead)){f.tool=10+R()*6;talk(pickOne(mateNames),'Plane bomb out!');const m=plane(.2);m.position.copy(p).setY(1.8);minis.push({m,v:new THREE.Vector3(0,9,0),t:8,ally:1})}}f.knife.position.z=f.swing>0?.45:0;f.bar.scale.x=.8*Math.max(0,f.hp)/f.max;
   if(R()<dt*.6)f.side*=-1;
   const ahead=(d>(sees?12:4)||(d<8&&d>1.8))?1:0,strafe=ahead?.4:1,q=(2+Math.min(wave,8)*.2)*dt;
   if(!f.ally||order=='attack')move(p,(dx/d*ahead+dz/d*strafe*f.side)*q,(dz/d*ahead-dx/d*strafe*f.side)*q,.45,0);
@@ -369,7 +370,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
   headT-=dt;$('hs').style.display=headT>0?'block':'none';inv();$('hpfill').style.width=Math.max(0,pl.hp)+'%';$('hurt').style.opacity=hurt;$('cross').className='hud'+(hitT>0?' hit':'');radar()}
  if(!running&&hero&&$('menu').classList.contains('home')){guns.forEach(g=>g.m.visible=false);spark.visible=false;blade.visible=false;hero.visible=!show;if(show)show.rotation.y=t/900;hero.rotation.y=Math.sin(t/1600)*.6;const tall=cam.aspect<1;cam.position.set(0,1.6,36.6);cam.lookAt(tall?0:-1.5,tall?2.2:1.2,33)}else if(hero)hero.visible=false;
  if(ride){view();$('cross').className='';$('cross').style.display='none'}else $('cross').style.display='';ren.render(scene,cam)}
-function end(h,m,b){running=false;trigger=false;edge=0;mx=my=null;for(const k in keys)keys[k]=0;stick.x=stick.y=0;$('head').textContent=h;$('msg').textContent=m+(shots?` Accuracy ${Math.round(hits/shots*100)}%. Headshot hits ${heads}.`:'');$('go').textContent=b;$('menu').style.display='flex';$('go').hidden=$('home').hidden=false;$('modes').hidden=true;if(document.pointerLockElement)document.exitPointerLock()}
+function end(h,m,b){running=false;trigger=false;$('say').hidden=true;edge=0;mx=my=null;for(const k in keys)keys[k]=0;stick.x=stick.y=0;$('head').textContent=h;$('msg').textContent=m+(shots?` Accuracy ${Math.round(hits/shots*100)}%. Headshot hits ${heads}.`:'');$('go').textContent=b;$('menu').style.display='flex';$('go').hidden=$('home').hidden=false;$('modes').hidden=true;if(document.pointerLockElement)document.exitPointerLock()}
 const cv=ren.domElement,stick={x:0,y:0};
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;pl.over=true;$('go').onclick()});
 $('home').onclick=()=>{pl.over=true;lobby();panel('modes');$('head').textContent='Dust Depot';$('msg').textContent='Pick a mode. Three blue teammates fight beside you.';$('modes').hidden=false;$('go').hidden=$('home').hidden=true};
@@ -401,6 +402,39 @@ addEventListener('keydown',e=>{if(e.code=='KeyF'&&!e.repeat&&running)trigger=tru
 $('swap').onclick=()=>pick(slot+1);$('shopBtn').onclick=()=>{panel('shop');gunView(save.kit[0]);shop()};$('back').onclick=()=>{panel('modes');dress();card()};$('nade').onclick=throwNade;$('knife').onclick=equip;$('zoom').onclick=()=>zoom(!zoomed);$('rel').onclick=startReload;
 pl={x:0,z:18,y:0};cam.position.set(0,6,24);cam.rotation.x=-.25;guns.forEach(g=>g.m.visible=false);spark.visible=false;
 for(const k of['sens','vol','diff']){$(k).value=save[k]??1;$(k).onchange=()=>{save[k]=+$(k).value;bank(0)}}
+const mateNames=['Ace','Bo','Cruz'],pickOne=a=>a[Math.floor(R()*a.length)];
+function talk(who,text,col){const d=document.createElement('div');d.textContent=who+': '+text;d.style.color=col||'#5cff7a';$('log').append(d);while($('log').children.length>4)$('log').firstChild.remove();setTimeout(()=>d.remove(),9000)}
+function openChat(){if(!running)return;for(const k in keys)keys[k]=0;trigger=false;$('say').hidden=false;$('say').focus()}
+function closeChat(){$('say').value='';$('say').blur();$('say').hidden=true}
+let callMe='',lastSaid='';
+const fresh=a=>{let x;do x=pickOne(a);while(a.length>1&&x==lastSaid);return lastSaid=x};
+function answer(who,text,col){const d=document.createElement('div');d.textContent=who+' is typing...';d.style.color=col||'#5cff7a';$('log').append(d);setTimeout(()=>{d.remove();talk(who,text,col)},500+text.length*30)}
+function send(t){talk('You',t,'#fff');const m=t.toLowerCase(),has=r=>r.test(m),left=foes.filter(f=>!f.dead).length;
+ const who=mateNames.find(n=>m.includes(n.toLowerCase()))||pickOne(mateNames),you=callMe?', '+callMe:'';let a,n;
+ if(n=t.match(/(?:my name is|call me) (\w{1,12})/i)){callMe=n[1];a=`Nice to meet you, ${callMe}. I'm ${who}.`}
+ else if(has(/\b(follow|come|help)\b/)){order='follow';a=fresh([`On my way${you}!`,'Right behind you.','Hang on, coming to you!'])}
+ else if(has(/\b(hold|stay|wait|defend)\b/)){order='hold';a=fresh(['Okay, holding here.','Got it, I will watch this spot.',`Not moving${you}.`])}
+ else if(has(/\b(attack|go|push)\b/)){order='attack';a=fresh(['Let’s do this!','Pushing up, cover me!','Finally! Moving in.'])}
+ else if(has(/\b(bomb|plane)\b/)){mates.forEach(f=>f.tool=0);a=fresh(['Drones going up!','Watch this.','Sending them now!'])}
+ else if(has(/how many|enemies|left/))a=left?`I count ${left} still up. Stay sharp.`:'Looks clear for a second.'
+ else if(has(/how are|you ok/))a=fresh(['Bit out of breath, but good. You?','Better if they stopped shooting at me!','All good here. How about you?'])
+ else if(has(/health|hurt|low|dying/)){order='follow';a=pl.hp<50?'You look rough. Get behind cover, I’m coming.':'You look fine to me. I’ll stick close anyway.'}
+ else if(has(/who are you|your name/))a=`I'm ${who}, your squadmate. Computer-run, but I've got your back.`
+ else if(has(/real|human|bot|robot/))a='Nope, I’m a computer teammate. Still a pretty good one!'
+ else if(has(/what (should|do)|plan|idea/))a=fresh(['Use the crates for cover and aim for heads.','Let’s hold together and save the air strike for a group.','Try a plane bomb, then push.'])
+ else if(has(/gun|weapon/))a=fresh(['I like the minigun. Loud, but it works.','Rocket launcher is great for groups.','Whatever you’re good with!'])
+ else if(has(/\b(hi|hello|hey|yo|sup)\b/))a=fresh([`Hey${you}! Ready?`,`What's up${you}?`,'Hi! Good to have you here.'])
+ else if(has(/\b(gg|good|nice|great|thanks|thank)\b/))a=fresh([`Thanks${you}! You too.`,'Teamwork!','Ha, we make a good squad.'])
+ else if(has(/lol|haha|funny/))a=fresh(['Haha!','Laugh later, shoot now!','Glad someone’s having fun.'])
+ else if(has(/sorry/))a='No worries, happens to everyone.'
+ else if(has(/bye|brb|later/))a=`See you${you}. We'll keep them busy.`
+ else if(has(/bad|lose|losing|hard|help/))a='Hey, we’ve got this. One at a time.'
+ else a=fresh(['Hmm, not sure what you mean. Want me to follow or attack?','Say that again? It’s loud out here!','Tell me after this fight!'])
+ answer(who,a);if(R()<.25)setTimeout(()=>answer('Red team',fresh(['You will not get past us!','Nice try.','Good fight so far.']),'#ff8a66'),2500)}
+$('say').addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Enter'){const t=$('say').value.trim();closeChat();if(t)send(t)}else if(e.key=='Escape')closeChat()});
+$('say').addEventListener('keyup',e=>e.stopPropagation());
+addEventListener('keydown',e=>{if(e.code=='KeyT'&&running){e.preventDefault();openChat()}});
+{const b=document.createElement('button');b.textContent='T Chat';b.onclick=openChat;$('inv').append(b)}
 lobby();requestAnimationFrame(loop);
 document.querySelectorAll('[data-play]').forEach(a=>a.onclick=e=>{e.preventDefault();$('site').hidden=true});$('toSite').onclick=()=>$('site').hidden=false;
 </script>
