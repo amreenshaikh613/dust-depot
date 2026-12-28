@@ -5,7 +5,7 @@
 <title>Gamer: play Dust Depot free</title>
 <meta name="description" content="Free 3D shooter you can play in your browser. Squad up with AI teammates, call in air strikes and fight across 8 battlegrounds.">
 <meta property="og:title" content="Dust Depot: free 3D browser shooter">
-<meta property="og:description" content="21 weapons, 8 battlegrounds, AI teammates and air strikes. No download needed.">
+<meta property="og:description" content="30 weapons, 8 battlegrounds, AI teammates and air strikes. No download needed.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ff6b3d' stroke-width='4'/%3E%3Cpath d='M16 0v11M16 21v11M0 16h11M21 16h11' stroke='%23ff6b3d' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="claude:search" content="A first-person 3D shooter. Fight blocky soldiers across five levels with six guns, grenades and a knife. Works with mouse and keyboard or touch.">
@@ -41,6 +41,10 @@ select{font:500 22px "Saira Condensed",Impact,sans-serif;padding:6px}
 @media(max-aspect-ratio:1/1){#menu.home{background:linear-gradient(#241a2ef2 60%,#241a2e00 80%);justify-content:flex-start!important}#menu.home>*{max-width:100%}}
 #wrap::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 18vmin #0009}
 #chat{position:absolute;left:12px;top:44px;width:min(70vw,340px);pointer-events:none;text-shadow:0 2px 0 var(--ink)}#log div{background:#241a2eaa;padding:1px 8px;margin-top:3px}#say{pointer-events:auto;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;padding:4px 8px}.lobby #chat{display:none}
+#inv img{display:block;width:110px;height:44px;margin:auto}#inv{align-items:flex-end}
+h3{color:#ff6b3d;margin:14px 0 4px}.row{display:flex;flex-wrap:wrap;gap:8px}#modes .row button{margin:0;font-size:21px;padding:8px 16px}
+#list .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}#shop button.card{display:flex;flex-direction:column;margin:0;padding:8px;text-align:left;align-self:stretch;background:#3a2b48;color:var(--sand);border:2px solid #6b5a7a}#shop button.card.on{border-color:var(--sky);background:#1f4a52}.card img{width:100%;aspect-ratio:5/2;object-fit:contain}.card span{display:block;font-size:14px}.card i{display:block;height:5px;background:var(--hot)}.card em{font-size:16px;color:#ffd23f}
+#buybar{position:sticky;bottom:0;background:#241a2e;border-top:4px solid #ffd23f;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}#buybar[hidden]{display:none}#shop #buybar button{margin:0}
 #scope{inset:0;display:none;background:radial-gradient(circle,transparent 32vmin,#000 33vmin)}
 body.t .touch{display:block}
 #site[hidden]{display:none}
@@ -59,7 +63,7 @@ body.t .touch{display:block}
 <h2>What’s inside</h2>
 <div class="grid">
 <div><h3>Three ways to fight</h3><p>Campaign with a boss finale, team deathmatch and endless survival.</p></div>
-<div><h3>Your loadout</h3><p>21 weapons to unlock, three carried into battle.</p></div>
+<div><h3>Your loadout</h3><p>30 weapons to unlock, three carried into battle.</p></div>
 <div><h3>Air power</h3><p>Fly the bombing run yourself or send a plane bomb after the enemy.</p></div>
 <div><h3>Your squad</h3><p>Three AI teammates who attack, follow or hold on your order.</p></div>
 </div>
@@ -85,10 +89,10 @@ body.t .touch{display:block}
 <details><summary>Settings</summary><p><label>Aim speed <input id="sens" type="range" min="0.4" max="2" step="0.1"></label></p><p><label>Volume <input id="vol" type="range" min="0" max="1" step="0.1"></label></p><p><label>Difficulty <select id="diff"><option value="0.5">Easy</option><option value="1">Normal</option><option value="1.6">Hard</option></select></label></p></details>
 <details><summary>Controls</summary><p>WASD move, mouse aim, click or F to shoot, Space jump, Shift sprint, R reload, 1 to 3 weapons, G grenade, V take out knife then F to use it, right click or Z to aim, B plane bomb, T chat, X airstrike, C squad orders, Esc pause.</p>
 <p>On a phone: drag the left side to move and the right side to aim.</p></details>
-<div id="card"></div><div id="modes"><label>Battleground for deathmatch and survival <select id="map"><option value="-1">Random</option><option value="0">Desert depot</option><option value="1">Night harbor</option><option value="2">Snow outpost</option><option value="3">Jungle ruins</option><option value="4">Red citadel</option><option value="5">Oil refinery</option><option value="6">Moon base</option><option value="7">City streets</option></select></label><br><button data-m="campaign">Campaign: 5 levels</button> <button data-m="tdm">Team deathmatch: first to 30</button> <button data-m="survival">Survival: endless waves</button> <button id="shopBtn">Loadout and shop</button> <button id="opBtn">Operator</button> <button id="supBtn">Supply store</button> <button id="share">Share game</button> <button id="toSite">Back to Gamer</button></div>
+<div id="card"></div><div id="modes"><h3>Play</h3><div class="row"><button data-m="campaign">Campaign: 5 levels</button><button data-m="tdm">Team deathmatch: first to 30</button><button data-m="survival">Survival: endless waves</button></div><p><label>Battleground for deathmatch and survival <select id="map"><option value="-1">Random</option><option value="0">Desert depot</option><option value="1">Night harbor</option><option value="2">Snow outpost</option><option value="3">Jungle ruins</option><option value="4">Red citadel</option><option value="5">Oil refinery</option><option value="6">Moon base</option><option value="7">City streets</option></select></label></p><h3>Your gear</h3><div class="row"><button id="shopBtn">Loadout and shop</button><button id="supBtn">Supply store</button><button id="opBtn">Operator</button></div><h3>More</h3><div class="row"><button id="share">Share game</button> <button id="toSite">Back to Gamer</button></div>
 <div id="op" hidden><p>Your operator. Tap to change.</p><div id="opts"></div><button id="opBack">Back</button></div>
-<div id="sup" hidden><p id="supBank"></p><div id="gear"></div><button id="supBack">Back</button></div>
-<div id="shop" hidden><p id="bank"></p><p>Pick a slot, then tap a weapon.</p><div id="slots"></div><p>Weapons</p><div id="list"></div><button id="back">Back</button></div>
+<div id="sup" hidden><p id="supBank"></p><div id="gear"></div><button id="supBack">Back</button></div></div>
+<div id="shop" hidden><p id="bank"></p><p>Pick a slot, then tap a weapon.</p><div id="slots"></div><button id="back">Back to lobby</button><div id="list"></div><div id="buybar" hidden></div></div>
 <button id="go" hidden>Resume</button><button id="home" hidden>Home screen</button></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -138,7 +142,9 @@ for(let i=0;i<250;i++)box(scene,0xb3855c,.3+R(),.04,.3+R(),R()*78-39,.01,R()*78-
 wall(0x8d5a55,80,6,1,0,-40);wall(0x8d5a55,80,6,1,0,40);wall(0x8d5a55,1,6,80,-40,0);wall(0x8d5a55,1,6,80,40,0);
 const baseW=walls.length,baseS=solids.length;
 const levels=[['Desert depot',0xe8916a,0xc99a6b,0xa86f3d],['Night harbor',0x18213f,0x4a5263,0x4f8a8b],['Snow outpost',0xbcd3e6,0xeef3f8,0x6d7f96],['Jungle ruins',0x8fb58a,0x56713f,0x8b8a74],['Red citadel',0x6e1f2c,0x6b4a48,0x3b3440],['Oil refinery',0xc9b45a,0x57524a,0x9a5b2e],['Moon base',0x05060f,0x8d8f99,0xd5d9e2],['City streets',0x8fa9c4,0x3f4248,0xa9705a]];
-function load(n){solids.slice(baseS).forEach(m=>scene.remove(m));solids.length=baseS;walls.length=baseW;
+const holes=[],holeMat=new THREE.MeshBasicMaterial({color:0x14100e}),smokeMat=new THREE.MeshBasicMaterial({color:0x4a4440,transparent:true,opacity:.45,depthWrite:false});
+function hole(p,n){const m=new THREE.Mesh(new THREE.CircleGeometry(.07,8),holeMat);m.position.copy(p).addScaledVector(n,.03);m.lookAt(m.position.clone().add(n));scene.add(m);holes.push(m);if(holes.length>60){const x=holes.shift();scene.remove(x);x.geometry.dispose()}}
+function load(n){holes.splice(0).forEach(m=>scene.remove(m));solids.slice(baseS).forEach(m=>scene.remove(m));solids.length=baseS;walls.length=baseW;
  const [,sky,gr,c]=levels[n];scene.background.set(sky);scene.fog.color.set(sky);ground.material.color.set(gr);mat(0xb3855c).color.set(gr).multiplyScalar(.85);
  if(n==0)[[-12,-10],[12,-8],[-8,13],[14,14],[0,-22],[-24,4],[25,-3],[2,24]].forEach(([x,z],i)=>{wall(c,2.4,2.4,2.4,x,z);if(i%2)wall(0xbd8449,1.3,1.1,1.3,x+1.9,z)});
  if(n==1)for(let x=-24;x<=24;x+=16)for(let z=-22;z<=22;z+=22)wall(z?c:0xa4493d,3,3,9,x,z);
@@ -158,22 +164,23 @@ const guns=[{n:'Rifle',mag:30,rate:.1,dmg:25,spread:.015,n2:1,auto:true,rl:1.6,l
  {n:'Machine gun',mag:100,rate:.08,dmg:28,spread:.03,n2:1,auto:true,rl:3.8,len:.9}];
 [['Revolver',200,6,.45,70,.006,1,0,1.8,.36,0x9aa3ad],['Machine pistol',300,24,.07,15,.045,1,1,1.2,.34,0x555566],['Carbine',400,25,.12,30,.012,1,1,1.5,.6,0x6b7a4a],['Double barrel',500,2,.3,20,.09,12,0,1.6,.6,0x8a5a33],['Heavy rifle',700,20,.15,45,.018,1,1,2,.8,0x3b2b2b],['Marksman rifle',800,12,.3,65,.003,1,0,1.8,.9,0x7a6a50],['Vector',900,35,.045,16,.03,1,1,1.3,.42,0x2f6f73],['Auto shotgun',1100,10,.28,13,.08,8,1,2.4,.7,0x7b3045],['Burst cannon',1200,24,.35,22,.025,4,0,1.9,.65,0x44557a],['Golden pistol',1300,10,.2,75,.004,1,0,1,.34,0xffc933],['Golden rifle',1600,40,.09,38,.01,1,1,1.4,.75,0xffc933],['Heavy sniper',1800,4,1.4,300,.001,1,0,2.8,1.3,0x39452b],['Laser blaster',2200,50,.07,32,0,1,1,1.6,.55,0x35e0d0],['Minigun',2600,200,.04,20,.04,1,1,4.5,1,0x777777],['Rocket launcher',3000,3,1.2,200,.002,1,0,2.8,1,0x4f7d3a]].forEach(([n,price,mag,rate,dmg,spread,n2,auto,rl,len,c])=>guns.push({n,price,mag,rate,dmg,spread,n2,auto,rl,len,c}));
 guns[4].price=600;guns[3].price=350;guns[5].price=1500;guns.forEach(g=>g.scope=/Sniper|Marksman/i.test(g.n));guns.forEach(g=>g.laser=/Laser/.test(g.n));guns[guns.length-1].boom=1;
+[['Desert revolver',650,6,.5,95,.005,1,0,1.9,.38,0xc2a06a],['Twin SMG',1000,60,.045,15,.045,1,1,2,.45,0x3d4a70],['Assault carbine',950,35,.085,34,.014,1,1,1.6,.65,0x6b5a3a],['Tactical shotgun',1400,8,.45,18,.06,10,0,2.2,.68,0x39452b],['Long Sniper',2000,6,1.2,180,.001,1,0,2.6,1.2,0x7a6a50],['Laser rifle',2800,30,.14,60,0,1,1,1.8,.8,0xb04ae0],['Heavy machine gun',2400,150,.09,36,.028,1,1,4,1,0x4a3b2b],['Gold minigun',4000,250,.035,24,.035,1,1,4.5,1,0xffc933],['Mega rocket',5000,5,1,320,.002,1,0,3,1.1,0x9c2f3b]].forEach(([n,price,mag,rate,dmg,spread,n2,auto,rl,len,c])=>guns.push({n,price,mag,rate,dmg,spread,n2,auto,rl,len,c,scope:/Sniper/.test(n),laser:/Laser/.test(n),boom:/rocket/i.test(n)?1:0}));
 const metals={};
 guns.forEach(g=>{g.m=new THREE.Group();const m=g.m,L=g.len,n=g.n,pistol=L<.4,c=g.c||0x2e2b36,D=0x1b1a20,S=0x8b9099,W=0x6b4a33;
  const tube=(col,r,l,x,y,z)=>{shape(cyl,m,col,r,l,r,x,y,z).rotation.x=1.571};
  box(m,c,.085,.09,L*.75,0,0,-L*.375);box(m,D,.07,.035,L*.75,0,.062,-L*.375);
  for(let z=.06;z<L*.7;z+=.05)box(m,S,.05,.012,.022,0,.084,-z);
- if(/Minigun/.test(n))for(let k=0;k<6;k++)tube(D,.028,.5,Math.cos(k*1.047)*.05,Math.sin(k*1.047)*.05,-L*.75-.2);
- else if(/Rocket/.test(n)){tube(c,.16,L+.2,0,.03,-L/2);tube(D,.19,.08,0,.03,-L-.12);shape(ball,m,0xb33a2b,.12,.12,.22,0,.03,-L-.17)}
+ if(/minigun/i.test(n))for(let k=0;k<6;k++)tube(D,.028,.5,Math.cos(k*1.047)*.05,Math.sin(k*1.047)*.05,-L*.75-.2);
+ else if(/rocket/i.test(n)){tube(c,.16,L+.2,0,.03,-L/2);tube(D,.19,.08,0,.03,-L-.12);shape(ball,m,0xb33a2b,.12,.12,.22,0,.03,-L-.17)}
  else{for(const x of /Double/.test(n)?[-.025,.025]:[0]){tube(D,.038,L*.25+.23,x,.02,-L*.75-(L*.25+.23)/2);tube(S,.052,.06,x,.02,-L-.2)}}
  box(m,W,.07,.19,.085,0,-.13,-.04).rotation.x=.25;box(m,D,.015,.012,.1,0,-.1,-.13);box(m,D,.015,.07,.012,0,-.07,-.18);
  box(m,0xc99273,.11,.09,.11,0,-.16,-.02);box(m,0x4c5a3a,.13,.13,.4,.03,-.23,.22);
- if(/Revolver/.test(n))tube(S,.11,.11,0,-.005,-.13);
+ if(/revolver/i.test(n))tube(S,.11,.11,0,-.005,-.13);
  if(!pistol){
   box(m,c,.07,.08,.2,0,-.03,.09);box(m,D,.085,.14,.04,0,-.05,.2);
-  if(/Shotgun|Double/.test(n))box(m,W,.1,.075,.2,0,-.055,-L*.75);
-  else if(/Machine gun|Minigun/.test(n))tube(0x4f5d3a,.17,.12,0,-.12,-.25);
-  else if(!/Rocket/.test(n))for(let k=0;k<3;k++)box(m,D,.055,.075,.085,0,-.08-k*.065,-.27-k*k*.012).rotation.x=.12*k;
+  if(/shotgun|Double/i.test(n))box(m,W,.1,.075,.2,0,-.055,-L*.75);
+  else if(/machine gun|minigun/i.test(n))tube(0x4f5d3a,.17,.12,0,-.12,-.25);
+  else if(!/rocket/i.test(n))for(let k=0;k<3;k++)box(m,D,.055,.075,.085,0,-.08-k*.065,-.27-k*k*.012).rotation.x=.12*k;
   box(m,0xc99273,.1,.09,.11,-.02,-.09,-L*.7);box(m,0x4c5a3a,.11,.11,.42,-.15,-.19,-L*.7+.24).rotation.y=-.5}
  if(g.scope){tube(D,.07,.3,0,.14,-.22);tube(D,.095,.06,0,.14,-.37);tube(0x3aa6d9,.07,.01,0,.14,-.065);box(m,D,.03,.06,.05,0,.095,-.2)}
  else{box(m,D,.012,.055,.02,0,.11,-L*.72);for(const x of[-.025,.025])box(m,D,.014,.045,.03,x,.1,-.06)}
@@ -219,6 +226,7 @@ function shoot(){const g=guns[gun];if(cool>0||reload>0)return;if(!g.a)return sta
   const muzzle=cam.localToWorld(new THREE.Vector3(zoomed?0:.22,zoomed?-.1:-.18,-1));if(g.laser)beam(muzzle,end.clone());else tracer(muzzle,end.clone(),0xffe08a);
   if(!h)continue;if(g.boom){boom(end,g.dmg);continue}const f=h.object.userData.f;
   if(f&&!f.dead){f.hp-=g.dmg*(h.object.userData.head?5:1);if(h.object.userData.head){headT=.8;$('hs').textContent='HEADSHOT'}hitT=.1;if(!landed){landed=1;hits++;sfx(6000,.03,.25)}if(h.object.userData.head)heads++;if(f.hp<=0){f.dead=.01;score+=h.object.userData.head?150:100;sfx(400,.25,.4);count()}}
+  if(!f&&!g.laser)hole(end,h.face.normal);
   for(let k=0;k<3;k++)fx.push({o:box(scene,f?0xffd23f:0x9b8a78,.06,.06,.06,end.x,end.y,end.z),t:.35,v:new THREE.Vector3(R()*3-1.5,R()*3,R()*3-1.5)})}
 }
 function startReload(){const g=guns[gun];if(!reload&&g.a<g.mag){reload=g.rl;sfx(600,.1,.3)}}
@@ -228,13 +236,25 @@ let knifeOut=false,slot=0,save={money:500,own:[0,1,2],kit:[0,1,2]},sel=0;
 try{Object.assign(save,JSON.parse(localStorage.getItem('dust'))||{})}catch(e){}
 if(!save.gift){save.gift=1;if(!save.own.includes(19))save.own.push(19);const j=save.kit.indexOf(19);if(j>=0)save.kit[j]=save.kit[0];save.kit[0]=19}
 function bank(n){save.money+=n;if(n>0)save.xp=(save.xp||0)+n;try{localStorage.setItem('dust',JSON.stringify(save))}catch(e){}}
-function boom(p,d){shake=Math.max(shake,Math.min(1,12/(1+cam.position.distanceTo(p))));sfx(500,.8,.9);for(const f of foes)if(!f.dead&&f.g.position.distanceTo(p)<6)hurtFoe(f,d,100);for(let i=0;i<25;i++){const b=box(scene,i%2?0xffa53a:0xffe08a,.3,.3,.3,p.x+R()*4-2,p.y+R()*2,p.z+R()*4-2);fx.push({o:b,t:.1+R()*.3})}}
+function boom(p,d){for(let i=0;i<6;i++){const m=new THREE.Mesh(ball,smokeMat);m.position.set(p.x+R()*3-1.5,p.y+R(),p.z+R()*3-1.5);scene.add(m);fx.push({o:m,t:1+R()*.8,grow:1.2,rise:1})}shake=Math.max(shake,Math.min(1,12/(1+cam.position.distanceTo(p))));sfx(500,.8,.9);for(const f of foes)if(!f.dead&&f.g.position.distanceTo(p)<6)hurtFoe(f,d,100);for(let i=0;i<25;i++){const b=box(scene,i%2?0xffa53a:0xffe08a,.3,.3,.3,p.x+R()*4-2,p.y+R()*2,p.z+R()*4-2);fx.push({o:b,t:.1+R()*.3})}}
 function btn(p,text,on,fn){const b=document.createElement('button');b.textContent=text;if(on)b.className='on';b.onclick=fn;$(p).append(b)}
-function shop(){$('bank').textContent=`Credits: ${save.money}. Earn 25 for each enemy your team takes down.`;$('slots').textContent=$('list').textContent='';
- save.kit.forEach((g,i)=>btn('slots',`Slot ${i+1}: ${guns[g].n}`,i==sel,()=>{sel=i;shop()}));
- guns.forEach((g,i)=>{const own=save.own.includes(i),used=save.kit.includes(i);btn('list',`${g.n}: ${used?'equipped':own?'owned':g.price+' credits'}`,used,()=>{
-  gunView(i);if(!own){if(save.money<g.price)return;save.own.push(i);save.money-=g.price}
-  const j=save.kit.indexOf(i);if(j>=0)save.kit[j]=save.kit[sel];save.kit[sel]=i;bank(0);shop()})})}
+const kinds=[['Pistols',/pistol(?!.*machine)|revolver/i],['SMGs',/SMG|Machine pistol|Vector/],['Shotguns',/shotgun|Double/i],['Snipers and marksman',/Sniper|Marksman/],['Heavy',/machine gun|minigun|rocket/i],['Lasers',/Laser/],['Rifles',/./]];
+const kindOf=g=>kinds.find(k=>k[1].test(g.n))[0];
+function ask(i){const g=guns[i],bar=$('buybar');bar.textContent='';bar.hidden=false;const t=document.createElement('span'),short=g.price-save.money;
+ t.textContent=short>0?`${g.n}: you need ${short} more credits.`:`${g.n}: ${g.price} credits. You will have ${-short} left.`;bar.append(t);
+ if(short<=0)btn('buybar','Buy '+g.n,false,()=>{save.money-=g.price;save.own.push(i);const j=save.kit.indexOf(i);if(j>=0)save.kit[j]=save.kit[sel];save.kit[sel]=i;bank(0);const y=$('menu').scrollTop;shop();$('menu').scrollTop=y});
+ btn('buybar','Cancel',false,()=>bar.hidden=true)}
+function shop(){$('buybar').hidden=true;$('bank').textContent=`Credits: ${save.money}. Earn 25 for each enemy your team takes down.`;$('slots').textContent=$('list').textContent='';
+ save.kit.forEach((g,i)=>btn('slots',`Slot ${i+1}: ${guns[g].n}`,i==sel,()=>{sel=i;gunView(g);shop()}));
+ for(const name of ['Pistols','SMGs','Rifles','Shotguns','Snipers and marksman','Heavy','Lasers']){
+  const h=document.createElement('h3');h.textContent=name;const grid=document.createElement('div');grid.className='grid';$('list').append(h,grid);
+  guns.map((g,i)=>[g,i]).filter(([g])=>kindOf(g)==name).sort((x,y)=>(x[0].price||0)-(y[0].price||0)).forEach(([g,i])=>{
+   const own=save.own.includes(i),used=save.kit.includes(i),b=document.createElement('button');b.className='card'+(used?' on':'');b.dataset.g=i;
+   const im=new Image();im.alt='';im.src=icon(i);const add=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;b.append(e);return e};b.append(im);add('b',g.n);
+   for(const [label,v] of [['Power',g.dmg*g.n2/320],['Speed',.04/g.rate]]){const m=add('span',label),bar=document.createElement('i');bar.style.width=Math.max(6,Math.min(100,Math.sqrt(v)*100))+'%';m.append(bar)}
+   add('em',used?'Equipped':own?'Owned: tap to equip':g.price+' credits');
+   b.onclick=()=>{gunView(i);$('buybar').hidden=true;if(!own){ask(i);return}
+    const j=save.kit.indexOf(i);if(j>=0)save.kit[j]=save.kit[sel];save.kit[sel]=i;bank(0);const y=$('menu').scrollTop;shop();$('menu').scrollTop=y};grid.append(b)})}}
 function equip(){if(!running||ride)return;knifeOut=!knifeOut;trigger=false;zoom(false)}
 function pick(i){knifeOut=false;slot=i%3;gun=save.kit[slot];reload=0;cool=.25;zoom(false)}
 function hurtFoe(f,d,pts){f.hp-=d;hitT=.1;if(f.hp<=0&&!f.dead){f.dead=.01;score+=pts;count()}}
@@ -331,7 +351,14 @@ const slots=[0,1,2].map(i=>{const b=document.createElement('button');b.onclick=(
 const sb=document.createElement('button');sb.onclick=()=>strike();$('inv').append(sb);
 const ob=document.createElement('button');ob.onclick=()=>squad();$('inv').append(ob);
 const pb=document.createElement('button');pb.onclick=()=>launch();$('inv').append(pb);
-function inv(){pb.textContent='B Plane bomb '+planeBombs;ob.textContent='C Squad: '+order;sb.textContent=`X Strike ${strikes}`;slots.forEach((b,i)=>{const g=guns[save.kit[i]],t=`${i+1} ${g.n} ${g.a}`;if(b.textContent!=t)b.textContent=t;b.className=i==slot?'on':''})}
+const icons={};let ir=null;
+function icon(i){if(icons[i])return icons[i];try{ir=ir||new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});ir.setSize(220,88);
+ const sc=new THREE.Scene(),m=guns[i].m.clone(),skip=[];m.position.set(0,0,0);m.rotation.set(0,0,0);m.visible=true;
+ m.traverse(o=>{if(o.material===mats[0xc99273]||o.material===mats[0x4c5a3a])skip.push(o)});skip.forEach(o=>o.parent.remove(o));sc.add(m);
+ sc.add(new THREE.HemisphereLight(0xffffff,0x777788,1.5));const sun2=new THREE.DirectionalLight(0xffffff,1);sun2.position.set(-2,3,1);sc.add(sun2);
+ const box3=new THREE.Box3().setFromObject(m),c=box3.getCenter(new THREE.Vector3()),sz=box3.getSize(new THREE.Vector3()),w=Math.max(sz.z,sz.y*2.5)*.55;
+ const cm=new THREE.OrthographicCamera(-w,w,w*.4,-w*.4,.1,20);cm.position.set(c.x-5,c.y,c.z);cm.lookAt(c);ir.render(sc,cm);return icons[i]=ir.domElement.toDataURL()}catch(e){return ''}}
+function inv(){pb.textContent='B Plane bomb '+planeBombs;ob.textContent='C Squad: '+order;sb.textContent=`X Strike ${strikes}`;slots.forEach((b,i)=>{const g=guns[save.kit[i]],t=`${i+1} ${g.n} ${g.a}`;if(b.dataset.t!=t){b.dataset.t=t;b.textContent=t;const im=new Image();im.alt='';im.src=icon(save.kit[i]);b.prepend(im)}b.className=i==slot?'on':''})}
 let last=0,hero=null;
 const skins=[['Blue',0x2f7df0],['Desert',0xb89563],['Forest',0x4f6b3a],['Night',0x24262f],['Crimson',0x9c2f3b],['Gold',0xffc933]];
 function dress(){if(hero)scene.remove(hero);soldier(0,33,true);const h=mates.pop();hero=h.g;h.bar.visible=false;h.knife.visible=false;hero.children[0].visible=false;
@@ -364,7 +391,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
  if(running){step(dt);kick=Math.max(0,kick-dt*8);hurt=Math.max(0,hurt-dt*2);hitT-=dt;
   guns.forEach((g,i)=>{g.m.visible=!ride&&i==gun&&!(zoomed&&g.scope)&&slash<=0&&!knifeOut;g.m.position.set(zoomed?0:.24+Math.sin(bob/2)*.012,(zoomed?-.135:-.22)-(reload?.18:0),-.35+kick*.08);g.m.rotation.x=kick*.12-(reload?.6:0)});
   flash.color.set(guns[gun].laser?0x22ffe0:0xffb347);spark.material.color.set(guns[gun].laser?0x8ffff0:0xffe08a);flash.intensity=kick>.6?2.5:0;spark.visible=kick>.6;spark.position.set(zoomed?0:.24,zoomed?-.1:-.19,-.35-guns[gun].len-.27);spark.rotation.z=R()*6;
-  fx=fx.filter(e=>{e.t-=dt;if(e.grow)e.o.scale.addScalar(e.grow*dt*2);if(e.v){e.v.y-=12*dt;e.o.position.addScaledVector(e.v,dt)}if(e.t<=0){scene.remove(e.o);if(e.o.isLine){e.o.geometry.dispose();e.o.material.dispose()}return false}return true});
+  fx=fx.filter(e=>{e.t-=dt;if(e.rise)e.o.position.y+=dt*2;if(e.grow)e.o.scale.addScalar(e.grow*dt*2);if(e.v){e.v.y-=12*dt;e.o.position.addScaledVector(e.v,dt)}if(e.t<=0){scene.remove(e.o);if(e.o.isLine){e.o.geometry.dispose();e.o.material.dispose()}return false}return true});
   $('hp').textContent='Health '+Math.ceil(pl.hp);$('ammo').textContent=guns[gun].n+' '+(reload?'reloading':guns[gun].a+' / '+guns[gun].mag);
   $('info').textContent=`Level ${level+1}, ${levels[level][0]}. Grenades ${grenades}. ${mode=='tdm'?`Blue ${blue}, red ${red}`:`Wave ${wave}. Enemies ${foes.filter(f=>!f.dead).length}`}. Score ${score}`;
   headT-=dt;$('hs').style.display=headT>0?'block':'none';inv();$('hpfill').style.width=Math.max(0,pl.hp)+'%';$('hurt').style.opacity=hurt;$('cross').className='hud'+(hitT>0?' hit':'');radar()}
