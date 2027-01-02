@@ -591,7 +591,7 @@ const guest=JSON.stringify(save);
 const names=()=>{try{return JSON.parse(localStorage.getItem('dust-profiles'))||[]}catch(e){return[]}};
 function enter(name){saveKey=name?'dust:'+name:'dust';const next=name?{money:500,own:[0,1,2],kit:[0,1,2],gift:1,xp:0}:JSON.parse(guest);
  try{Object.assign(next,JSON.parse(localStorage.getItem(saveKey))||{})}catch(e){}
- for(const k in save)delete save[k];Object.assign(save,next);if(/^(maria|ali|masood|saad|bonny)$/i.test(name)&&!save.family){save.family=1;save.money+=100000;bank(0)}for(const k of['sens','vol','diff'])$(k).value=save[k]??1;$('gfx').value=save.gfx??2;quality();dress();card();
+ for(const k in save)delete save[k];Object.assign(save,next);if(/^(maria|ali|masood|saad|bonny|saman)$/i.test(name)&&!save.family){save.family=1;save.money+=100000;bank(0)}for(const k of['sens','vol','diff'])$(k).value=save[k]??1;$('gfx').value=save.gfx??2;quality();dress();card();
  $('msg').textContent=(name?`Welcome, ${name}. `:'Playing as guest. ')+'Pick a mode.';$('who').hidden=true;$('site').hidden=true;
  if(save.family&&!save.note){save.note=1;bank(0);const el=$('who');el.textContent='';el.hidden=false;const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;el.append(e);return e};
   add('h2','A gift from Uzi');add('p',`Hi ${name}! Here are 100,000 credits from me. Have fun playing my game!`);add('p','From Uzi');add('button','Thank you, Uzi!').onclick=()=>el.hidden=true}}
